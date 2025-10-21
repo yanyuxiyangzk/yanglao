@@ -3,12 +3,67 @@ import Button from '@/components/ui/Button'
 import { Form, Input, Textarea, Select } from '@/components/ui/Form'
 import { useState } from 'react'
 import useSeo from '@/hooks/useSeo'
+import { siteSeo } from '@/config/seo'
 
 const Consulting = () => {
   useSeo({
     title: '专业咨询服务 - 养老规划与健康管理',
     description: '提供养老规划、健康管理、心理关怀、法律事务等专业咨询服务，支持在线预约与个性化方案。',
-    keywords: ['养老咨询','健康管理','心理关怀','法律咨询','养老规划','在线预约']
+    keywords: ['养老咨询','健康管理','心理关怀','法律咨询','养老规划','在线预约'],
+    og: {
+      type: 'website',
+      title: '专业咨询服务 - 养老规划与健康管理',
+      description: '提供养老规划、健康管理、心理关怀、法律事务等专业咨询服务，支持在线预约与个性化方案。',
+      image: `${siteSeo.baseUrl}/images/og-consulting.jpg`
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: '专业咨询服务 - 养老规划与健康管理',
+      description: '提供养老规划、健康管理、心理关怀、法律事务等专业咨询服务，支持在线预约与个性化方案。',
+      image: `${siteSeo.baseUrl}/images/og-consulting.jpg`
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '专业咨询服务',
+      description: '养老规划、健康管理、心理关怀、法律事务等专业咨询服务集合',
+      url: `${siteSeo.baseUrl}/consulting`,
+      hasPart: [
+        { '@type': 'Service', name: '养老规划咨询', description: '提供个性化养老规划建议与方案', areaServed: '中国', provider: { '@type': 'Organization', name: siteSeo.siteName } },
+        { '@type': 'Service', name: '健康管理咨询', description: '专业健康评估与管理建议', areaServed: '中国', provider: { '@type': 'Organization', name: siteSeo.siteName } },
+        { '@type': 'Service', name: '心理关怀咨询', description: '提供心理疏导与情绪支持服务', areaServed: '中国', provider: { '@type': 'Organization', name: siteSeo.siteName } },
+        { '@type': 'Service', name: '法律事务咨询', description: '养老相关法律法规与权益保障咨询', areaServed: '中国', provider: { '@type': 'Organization', name: siteSeo.siteName } }
+      ],
+      mainEntity: {
+        '@type': 'FAQPage',
+        name: '咨询常见问题',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: '如何预约咨询？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: '填写在线表单并提交，我们会尽快联系安排。'
+            }
+          },
+          {
+            '@type': 'Question',
+            name: '是否提供个性化方案？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: '我们会根据您的需求提供个性化的咨询与方案。'
+            }
+          }
+        ]
+      },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'CNY',
+        availability: 'https://schema.org/InStock',
+        url: `${siteSeo.baseUrl}/consulting`
+      }
+    }
   })
 
   const [formData, setFormData] = useState({

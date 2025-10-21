@@ -10,7 +10,22 @@ const Business = () => {
   useSeo({
     title: '业务板块 - 悦心养老',
     description: '泊心庭、怡心居、老年大学、专业咨询四大板块，提供多元化、专业化养老服务。',
-    keywords: ['业务板块','泊心庭','怡心居','老年大学','专业咨询']
+    keywords: ['业务板块','泊心庭','怡心居','老年大学','专业咨询'],
+    og: { type: 'website' },
+    twitter: { card: 'summary_large_image' },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '业务板块',
+      description: '泊心庭、怡心居、老年大学、专业咨询四大板块，提供多元化、专业化养老服务。',
+      hasPart: servicesData.map(s => ({
+        '@type': 'Service',
+        name: s.title,
+        description: s.description,
+        image: s.image,
+        url: (typeof window !== 'undefined' ? window.location.origin : '') + `/${s.id}`
+      }))
+    }
   })
 
   const businessFeatures = [
@@ -79,6 +94,7 @@ const Business = () => {
                     className="w-full h-full object-cover"
                     width={600}
                     height={300}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                   <h3 className="absolute bottom-4 left-4 text-white text-2xl font-bold">

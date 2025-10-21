@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Card, CardBody } from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import { LazyImageWrapper } from '@/components/LazyImage'
@@ -35,7 +35,37 @@ const Boxinting = () => {
   useSeo({
     title: '泊心庭养老社区 - 悦心养老',
     description: '泊心庭提供生活照料、医疗护理、康复理疗、文化娱乐等全方位养老服务，适老化设计舒适安心。',
-    keywords: ['泊心庭','养老社区','生活照料','医疗护理','康复理疗','文化娱乐']
+    keywords: ['泊心庭','养老社区','生活照料','医疗护理','康复理疗','文化娱乐'],
+    og: {
+      type: 'website',
+      title: '泊心庭养老社区 - 悦心养老',
+      description: '全方位养老服务与适老化居住环境，欢迎了解。'
+    },
+    twitter: {
+      card: 'summary',
+      title: '泊心庭养老社区 - 悦心养老',
+      description: '全方位养老服务与适老化居住环境，欢迎了解。'
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '泊心庭养老社区服务与设施',
+      description: '包含生活照料、医疗护理、康复理疗、文化娱乐等服务，并提供多种房型设施信息',
+      hasPart: [
+        { '@type': 'Service', name: '生活照料服务', description: '24小时专业护理服务，贴心照料长者日常生活' },
+        { '@type': 'Service', name: '医疗护理服务', description: '专业医疗团队，提供全方位健康管理和医疗服务' },
+        { '@type': 'Service', name: '康复理疗服务', description: '个性化康复方案，帮助长者恢复和保持身体功能' },
+        { '@type': 'Service', name: '文化娱乐服务', description: '丰富多彩的文化活动，充实长者的精神生活' },
+        { '@type': 'Residence', name: '单人间', description: '温馨舒适的单人居住空间，配备独立卫浴', occupancy: 45 },
+        { '@type': 'Residence', name: '双人间', description: '宽敞明亮的双人居住空间，适合伴侣或朋友同住', occupancy: 30 },
+        { '@type': 'Residence', name: '豪华套房', description: '高端豪华的居住套房，配备客厅和独立阳台', occupancy: 15 }
+      ],
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'CNY',
+        availability: 'https://schema.org/InStock'
+      }
+    }
   })
 
   const [showReservation, setShowReservation] = useState(false)
@@ -140,6 +170,19 @@ const Boxinting = () => {
     setShowReservation(false)
   }
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        if (showReservation || selectedService) {
+          e.preventDefault()
+          closeModal()
+        }
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [showReservation, selectedService])
+
   const getIconComponent = (iconName: string) => {
     const iconMap: { [key: string]: React.ReactNode } = {
       Home: <Home className="w-8 h-8" />,
@@ -180,6 +223,7 @@ const Boxinting = () => {
                 src="https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=现代化养老社区建筑，优美的绿化环境，完善的生活设施，温馨和谐氛围，适老化设计&image_size=landscape_16_9"
                 alt="泊心庭养老社区"
                 className="w-full h-64 object-cover rounded-lg shadow-lg"
+                sizes="(max-width: 768px) 100vw, 1024px"
               />
             </div>
             <div className="flex flex-col justify-center">
@@ -421,14 +465,15 @@ const Boxinting = () => {
 
       {/* Service Detail Modal */}
       {selectedService && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               <div className="flex justify-between items-start mb-6">
-                <h2 className="text-2xl font-bold text-gray-800">{selectedService.name}</h2>
+                <h2 id="service-modal-title" className="text-2xl font-bold text-gray-800">{selectedService.name}</h2>
                 <button 
                   onClick={closeModal}
                   className="text-gray-400 hover:text-gray-600 text-2xl"
+                  aria-label="关闭服务详情"
                 >
                   ×
                 </button>
@@ -484,13 +529,14 @@ const Boxinting = () => {
 
       {/* Reservation Modal */}
       {showReservation && (
-        <div className="fixed inset-0 bg黑/50 flex items-center justify-center p-4 z-50">
-          <div className="bg白 rounded-lg max-w-md w-full p-6">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="reservation-modal-title">
+          <div className="bg-white rounded-lg max-w-md w-full p-6">
             <div className="flex justify-between items-start mb-6">
-              <h2 className="text-xl font-bold text-gray-800">预约参观</h2>
+              <h2 id="reservation-modal-title" className="text-xl font-bold text-gray-800">预约参观</h2>
               <button 
                 onClick={closeModal}
                 className="text-gray-400 hover:text-gray-600 text-2xl"
+                aria-label="关闭预约弹窗"
               >
                 ×
               </button>

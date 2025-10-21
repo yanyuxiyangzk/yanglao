@@ -19,11 +19,7 @@ interface NewsItem {
 }
 
 const News = () => {
-  useSeo({
-    title: '新闻资讯 - 悦心养老',
-    description: '公司新闻、行业动态、健康知识与活动预告，一站式了解悦心养老最新资讯。',
-    keywords: ['新闻资讯','养老行业','健康知识','活动预告','悦心养老']
-  })
+
   const [selectedCategory, setSelectedCategory] = useState('全部')
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedNews, setSelectedNews] = useState<NewsItem | null>(null)
@@ -105,6 +101,54 @@ const News = () => {
     }
   ]
 
+  // 动态 SEO 与 JSON-LD
+  useSeo({
+    title: selectedNews ? `${selectedNews.title} - 新闻资讯 - 悦心养老` : '新闻资讯 - 悦心养老',
+    description: selectedNews ? selectedNews.summary : '公司新闻、行业动态、健康知识与活动预告，一站式了解悦心养老最新资讯。',
+    keywords: selectedNews ? ['新闻资讯', selectedNews.category, ...selectedNews.tags, '悦心养老'] : ['新闻资讯','养老行业','健康知识','活动预告','悦心养老'],
+    og: {
+      type: selectedNews ? 'article' : 'website',
+      title: selectedNews ? selectedNews.title : '新闻资讯 - 悦心养老',
+      description: selectedNews ? selectedNews.summary : '公司新闻、行业动态、健康知识与活动预告，一站式了解悦心养老最新资讯。',
+      image: selectedNews ? selectedNews.image : undefined,
+      url: typeof window !== 'undefined' ? window.location.href : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: selectedNews ? selectedNews.title : '新闻资讯 - 悦心养老',
+      description: selectedNews ? selectedNews.summary : '公司新闻、行业动态、健康知识与活动预告，一站式了解悦心养老最新资讯。',
+      image: selectedNews ? selectedNews.image : undefined,
+    },
+    jsonLd: selectedNews ? {
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: selectedNews.title,
+      datePublished: selectedNews.publishDate,
+      dateModified: selectedNews.publishDate,
+      author: { '@type': 'Person', name: selectedNews.author },
+      image: [selectedNews.image],
+      articleSection: selectedNews.category,
+      articleBody: selectedNews.content,
+      keywords: selectedNews.tags.join(','),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': (typeof window !== 'undefined' ? window.location.href : '') + `#news-${selectedNews.id}` }
+    } : {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '新闻资讯',
+      description: '公司新闻、行业动态、健康知识与活动预告，一站式了解悦心养老最新资讯。',
+      hasPart: newsData.map(n => ({
+        '@type': 'NewsArticle',
+        headline: n.title,
+        datePublished: n.publishDate,
+        author: { '@type': 'Person', name: n.author },
+        image: [n.image],
+        articleSection: n.category,
+        keywords: n.tags.join(','),
+        url: (typeof window !== 'undefined' ? window.location.href : '') + `#news-${n.id}`
+      }))
+    }
+  })
+
   const filteredNews = newsData.filter(news => {
     const matchesCategory = selectedCategory === '全部' || news.category === selectedCategory
     const matchesSearch = news.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -140,6 +184,7 @@ const News = () => {
                 className="w-full h-full object-cover"
                 width={1280}
                 height={720}
+                sizes="(max-width: 768px) 100vw, 1280px"
               />
             </div>
             
@@ -278,6 +323,7 @@ const News = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     width={1280}
                     height={720}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                 </div>
                 

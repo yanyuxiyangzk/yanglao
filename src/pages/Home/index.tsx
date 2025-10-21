@@ -29,6 +29,7 @@ const Home = () => {
   })
   return (
     <div className="min-h-screen">
+      <h1 className="sr-only">悦心养老 - 首页</h1>
       {/* Hero Carousel */}
       <section className="relative">
         <Carousel items={carouselData} />
@@ -86,6 +87,7 @@ const Home = () => {
                     className="w-full h-full object-cover"
                     width={400}
                     height={200}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                   <h3 className="absolute bottom-4 left-4 text-white text-xl font-bold">

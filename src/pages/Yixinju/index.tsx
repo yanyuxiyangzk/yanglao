@@ -50,6 +50,7 @@ const Yixinju = () => {
               className="w-full h-64 object-cover rounded-lg shadow-lg"
               width={1024}
               height={576}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1024px"
             />
           </div>
         </div>

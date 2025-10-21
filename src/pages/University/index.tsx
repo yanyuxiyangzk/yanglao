@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Card, CardBody } from '@/components/ui/Card'
 import Button from '@/components/ui/Button'
 import { BookOpen, Users, Clock, Award, Star, Phone, Mail, MapPin, Calendar, User, Check } from 'lucide-react'
 import { LazyImageWrapper } from '@/components/LazyImage'
 import useSeo from '@/hooks/useSeo'
+import { siteSeo } from '@/config/seo'
 
 interface Course {
   id: number
@@ -46,7 +47,32 @@ const University = () => {
   useSeo({
     title: '悦心老年大学 - 课程报名与师资团队',
     description: '悦心老年大学提供书法、声乐、舞蹈、智能手机等课程，专业师资团队与贴心服务，适合老年朋友学习与社交。',
-    keywords: ['老年大学','老年教育','课程报名','师资力量','悦心','养老服务']
+    keywords: ['老年大学','老年教育','课程报名','师资力量','悦心','养老服务'],
+    og: {
+      type: 'website',
+      title: '悦心老年大学 - 课程报名与师资团队',
+      description: '丰富课程与专业师资，欢迎报名参与学习与交流。',
+      image: `${siteSeo.baseUrl}/images/og-university.jpg`
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: '悦心老年大学 - 课程报名与师资团队',
+      description: '丰富课程与专业师资，欢迎报名参与学习与交流。',
+      image: `${siteSeo.baseUrl}/images/og-university.jpg`
+    },
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '悦心老年大学课程',
+      description: '书法、声乐、舞蹈、智能手机等课程集合',
+      url: `${siteSeo.baseUrl}/university`,
+      hasPart: [
+        { '@type': 'Course', name: '书法基础班', description: '学习楷书基础笔画与结构', provider: { '@type': 'Organization', name: siteSeo.siteName } },
+        { '@type': 'Course', name: '声乐启蒙班', description: '进行基础发声与歌曲演唱训练', provider: { '@type': 'Organization', name: siteSeo.siteName } },
+        { '@type': 'Course', name: '智能手机应用班', description: '学习智能手机常用功能与安全使用', provider: { '@type': 'Organization', name: siteSeo.siteName } },
+        { '@type': 'Course', name: '国标舞基础班', description: '提升肢体协调与舞蹈基础', provider: { '@type': 'Organization', name: siteSeo.siteName } }
+      ]
+    }
   })
 
   const courses: Course[] = [
@@ -219,6 +245,16 @@ const University = () => {
     setShowRegistration(false)
   }
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && (selectedCourse || showRegistration)) {
+        closeModal()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [selectedCourse, showRegistration])
+
   return (
     <div className="min-h-screen py-16 bg-gray-50">
       {/* Hero Section */}
@@ -275,6 +311,7 @@ const University = () => {
                 src="https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=现代化老年大学教室，明亮宽敞的学习环境，舒适的座椅，现代化的教学设备，温馨和谐氛围&image_size=landscape_16_9"
                 alt="悦心老年大学"
                 className="w-full h-full object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1280px"
               />
             </div>
           </div>
@@ -299,6 +336,7 @@ const University = () => {
                       src={course.image}
                       alt={course.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   </div>
                   
@@ -391,6 +429,7 @@ const University = () => {
                       src={teacher.avatar}
                       alt={teacher.name}
                       className="w-full h-full object-cover"
+                      sizes="64px"
                     />
                   </div>
                   <h3 className="text-lg font-semibold text-gray-800 mb-2">{teacher.name}</h3>
@@ -530,14 +569,15 @@ const University = () => {
 
       {/* Course Detail Modal */}
       {selectedCourse && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="course-modal-title">
           <div className="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               <div className="flex justify-between items-start mb-6">
-                <h2 className="text-2xl font-bold text-gray-800">{selectedCourse.name}</h2>
+                <h2 id="course-modal-title" className="text-2xl font-bold text-gray-800">{selectedCourse.name}</h2>
                 <button 
                   onClick={closeModal}
                   className="text-gray-400 hover:text-gray-600 text-2xl"
+                  aria-label="关闭课程详情"
                 >
                   ×
                 </button>
@@ -548,6 +588,7 @@ const University = () => {
                   src={selectedCourse.image}
                   alt={selectedCourse.name}
                   className="w-full h-full object-cover"
+                  sizes="(max-width: 640px) 100vw, 800px"
                 />
               </div>
               
@@ -604,13 +645,14 @@ const University = () => {
 
       {/* Registration Modal */}
       {showRegistration && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="registration-modal-title">
           <div className="bg-white rounded-lg max-w-md w-full p-6">
             <div className="flex justify-between items-start mb-6">
-              <h2 className="text-xl font-bold text-gray-800">课程报名</h2>
+              <h2 id="registration-modal-title" className="text-xl font-bold text-gray-800">课程报名</h2>
               <button 
                 onClick={closeModal}
                 className="text-gray-400 hover:text-gray-600 text-2xl"
+                aria-label="关闭报名"
               >
                 ×
               </button>
