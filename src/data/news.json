@@ -1,0 +1,29 @@
+[
+  {
+    "id": "1",
+    "title": "悦心养老推出全新智能护理系统",
+    "summary": "通过智能化设备提升养老服务质量，为老人提供更安全、便捷的护理体验。",
+    "content": "悦心养老近日推出全新的智能护理系统，该系统集成了健康监测、紧急呼叫、生活照料等多项功能。通过智能手环、床垫传感器等设备，实时监测老人的健康状况，一旦发现异常立即通知护理人员。",
+    "image": "https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=Smart%20elderly%20care%20system%2C%20modern%20technology%20in%20nursing%20home%2C%20digital%20health%20monitoring%20devices%2C%20caring%20staff%20using%20tablets%2C%20professional%20and%20warm%20atmosphere&image_size=landscape_16_9",
+    "date": "2024-01-15",
+    "category": "公司动态"
+  },
+  {
+    "id": "2",
+    "title": "专业护理团队获得行业认证",
+    "summary": "悦心养老护理团队通过国家专业认证，服务质量获得权威认可。",
+    "content": "经过严格的培训和考核，悦心养老的护理团队成功获得国家专业护理认证。这标志着我们的服务质量达到了行业领先水平，能够为客户提供更加专业、安全的护理服务。",
+    "image": "https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20nursing%20team%20certification%20ceremony%2C%20elderly%20care%20staff%20in%20uniforms%20receiving%20awards%2C%20official%20certification%20ceremony%2C%20proud%20and%20professional%20atmosphere&image_size=landscape_16_9",
+    "date": "2024-01-10",
+    "category": "公司动态"
+  },
+  {
+    "id": "3",
+    "title": "冬季老人养生护理知识分享",
+    "summary": "专业医师分享冬季老年人养生保健知识，帮助老人安全度过寒冬。",
+    "content": "冬季是老年疾病高发期，悦心养老特别邀请专业医师为老人们讲解冬季养生保健知识。包括合理饮食、适度运动、疾病预防等方面的专业建议，帮助老人安全健康地度过冬季。",
+    "image": "https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=Elderly%20health%20seminar%20in%20winter%2C%20doctor%20giving%20presentation%20to%20seniors%2C%20warm%20indoor%20setting%2C%20attentive%20elderly%20audience%2C%20educational%20and%20caring%20atmosphere&image_size=landscape_16_9",
+    "date": "2024-01-05",
+    "category": "护理知识"
+  }
+]

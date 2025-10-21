@@ -1,0 +1,33 @@
+[
+  {
+    "id": "home-care",
+    "title": "居家护理",
+    "description": "专业护理人员上门服务，提供日常生活照料和健康护理",
+    "image": "https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20home%20care%20nursing%20service%2C%20caring%20nurse%20helping%20elderly%20person%20at%20home%2C%20warm%20and%20professional%20atmosphere%2C%20clean%20modern%20home%20interior&image_size=landscape_16_9",
+    "features": ["专业护理", "上门服务", "24小时响应"],
+    "price": "¥200/天起"
+  },
+  {
+    "id": "medical-care",
+    "title": "医疗护理",
+    "description": "专业医疗团队提供疾病护理、康复指导和用药管理",
+    "image": "https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=Medical%20care%20team%20for%20elderly%20patients%2C%20doctor%20examining%20senior%20patient%2C%20professional%20medical%20equipment%2C%20clean%20clinic%20environment%2C%20caring%20atmosphere&image_size=landscape_16_9",
+    "features": ["专业医生", "康复指导", "用药管理"],
+    "price": "¥300/天起"
+  },
+  {
+    "id": "rehabilitation",
+    "title": "康复理疗",
+    "description": "个性化康复计划，帮助老人恢复身体功能和提高生活质量",
+    "image": "https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=Elderly%20rehabilitation%20therapy%20session%2C%20professional%20therapist%20helping%20senior%20with%20physical%20therapy%2C%20modern%20rehabilitation%20equipment%2C%20bright%20and%20hopeful%20atmosphere&image_size=landscape_16_9",
+    "features": ["个性化方案", "专业设备", "效果跟踪"],
+    "price": "¥250/天起"
+  },
+  {
+    "id": "nursing-home",
+    "title": "养老院服务",
+    "description": "温馨舒适的养老环境，提供全方位的生活照料和社交活动",
+    "image": "https://trae-api-us.mchost.guru/api/ide/v1/text_to_image?prompt=Modern%20nursing%20home%20facility%2C%20comfortable%20living%20space%20for%20elderly%2C%20caring%20staff%2C%20social%20activities%2C%20warm%20and%20home-like%20atmosphere&image_size=landscape_16_9",
+    "features": ["舒适环境", "社交活动", "全天候照护"]
+  }
+]
