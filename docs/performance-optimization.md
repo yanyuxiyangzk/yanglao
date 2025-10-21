@@ -23,11 +23,27 @@ import { LazyImageWrapper } from '@/components/LazyImage'
 
 // 基础用法
 <LazyImageWrapper
-  src="image-url"
-  alt="description"
+  src="/images/sample.jpg"
+  alt="示例图片"
   className="w-full h-48 object-cover"
   width={400}
   height={200}
+/>
+
+// 增强用法：现代格式 + 响应式资源 + 模糊占位
+<LazyImageWrapper
+  src="/images/sample.jpg"
+  alt="示例图片"
+  className="w-full h-48 object-cover"
+  width={800}
+  height={600}
+  sources={[
+    { srcSet: "/images/sample.avif 1x, /images/sample@2x.avif 2x", type: "image/avif" },
+    { srcSet: "/images/sample.webp 1x, /images/sample@2x.webp 2x", type: "image/webp" }
+  ]}
+  srcSet="/images/sample.jpg 1x, /images/sample@2x.jpg 2x"
+  sizes="(max-width: 768px) 100vw, 800px"
+  placeholderSrc="/images/sample-blur.jpg"
 />
 ```
 

@@ -11,7 +11,21 @@ const Home = () => {
   useSeo({
     title: '悦心养老 - 首页',
     description: '悦心养老提供泊心庭、怡心居、老年大学、专业咨询等全面养老服务，专业团队与适老化设计，守护长者幸福晚年。',
-    keywords: ['养老服务','泊心庭','怡心居','老年大学','专业咨询','康养','新闻资讯']
+    keywords: ['养老服务','泊心庭','怡心居','老年大学','专业咨询','康养','新闻资讯'],
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: '悦心养老',
+        url: typeof window !== 'undefined' ? window.location.origin : ''
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: '悦心养老',
+        url: typeof window !== 'undefined' ? window.location.origin : ''
+      }
+    ]
   })
   return (
     <div className="min-h-screen">

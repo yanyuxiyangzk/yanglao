@@ -9,7 +9,26 @@ const Contact = () => {
   useSeo({
     title: '联系我们 - 快速咨询与在线预约',
     description: '提供电话、微信、预约参观等多种联系渠道，并支持在线预约，24小时客服响应。',
-    keywords: ['联系我们','电话咨询','在线预约','微信咨询','悦心养老']
+    keywords: ['联系我们','电话咨询','在线预约','微信咨询','悦心养老'],
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: '悦心养老',
+        url: typeof window !== 'undefined' ? window.location.origin : ''
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ContactPage',
+        name: '联系我们',
+        url: typeof window !== 'undefined' ? window.location.href : '',
+        mainEntity: {
+          '@type': 'Organization',
+          name: '悦心养老服务集团',
+          telephone: '400-123-4567'
+        }
+      }
+    ]
   })
 
   const [formData, setFormData] = useState({

@@ -1,12 +1,34 @@
 import { LazyImageWrapper } from '@/components/LazyImage'
-import { Users, Award, Heart, Shield, Star, MapPin, Phone, Mail } from 'lucide-react'
+import { Users, Award, Heart, Shield, Star, MapPin, Phone, Mail, Building, Briefcase, BadgeCheck, GraduationCap, User } from 'lucide-react'
 import useSeo from '@/hooks/useSeo'
 
 const About = () => {
   useSeo({
     title: '关于我们 - 悦心养老',
     description: '悦心养老服务集团专注为长者提供高品质养老服务，专业团队、完善体系与人文关怀并重。',
-    keywords: ['关于悦心养老','企业文化','发展历程','养老服务']
+    keywords: ['关于悦心养老','企业文化','发展历程','养老服务','业务范畴','荣誉资质','团队风采'],
+    jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: '悦心养老服务集团',
+        url: typeof window !== 'undefined' ? window.location.origin : '',
+        logo: (import.meta as any)?.env?.VITE_DEFAULT_OG_IMAGE || undefined
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        name: '悦心养老',
+        url: typeof window !== 'undefined' ? window.location.href : '',
+        image: (import.meta as any)?.env?.VITE_DEFAULT_OG_IMAGE || undefined,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: '上海市',
+          addressCountry: '中国'
+        },
+        telephone: '400-123-4567'
+      }
+    ]
   })
   const companyStats = [
     { icon: <Users className="w-8 h-8" />, number: '5000+', label: '服务长者', color: 'text-blue-600' },
@@ -29,6 +51,28 @@ const About = () => {
     { icon: <Shield className="w-12 h-12 text-blue-500" />, title: '专业', desc: '专业的护理团队，提供科学、规范的养老服务' },
     { icon: <Star className="w-12 h-12 text-yellow-500" />, title: '品质', desc: '追求卓越品质，持续提升服务水平和用户体验' },
     { icon: <Users className="w-12 h-12 text-green-500" />, title: '尊重', desc: '尊重长者的人格和需求，维护他们的尊严和权利' }
+  ]
+
+  // 业务范畴
+  const businessAreas = [
+    { icon: <Building className="w-10 h-10 text-blue-600" />, title: '养老社区', desc: '泊心庭养老社区，提供全方位养老服务与关怀' },
+    { icon: <Briefcase className="w-10 h-10 text-green-600" />, title: '康养中心', desc: '怡心居康养中心，专业康复与健康管理' },
+    { icon: <GraduationCap className="w-10 h-10 text-purple-600" />, title: '老年大学', desc: '丰富课程，提升长者精神文化生活' },
+    { icon: <Shield className="w-10 h-10 text-red-600" />, title: '专业咨询', desc: '心理、健康、法律咨询，提供专业指导' }
+  ]
+
+  // 荣誉资质
+  const honors = [
+    { title: '国家级示范养老机构', image: 'https://picsum.photos/seed/honor1/600/400', desc: '连续多年被判为国家级养老示范单位' },
+    { title: 'ISO 服务质量认证', image: 'https://picsum.photos/seed/honor2/600/400', desc: '通过国际服务质量认证体系' },
+    { title: '行业诚信单位', image: 'https://picsum.photos/seed/honor3/600/400', desc: '获得行业协会年度诚信单位称号' }
+  ]
+
+  // 团队风采
+  const teamMembers = [
+    { name: '王丽', position: '护理总监', experience: '15年养老护理经验', photo: 'https://picsum.photos/seed/team1/400/400' },
+    { name: '张强', position: '康复师', experience: '10年康复训练与健康管理', photo: 'https://picsum.photos/seed/team2/400/400' },
+    { name: '李敏', position: '课程导师', experience: '8年老年教育与课程设计', photo: 'https://picsum.photos/seed/team3/400/400' }
   ]
 
   return (
@@ -142,18 +186,104 @@ const About = () => {
       </section>
 
       {/* Corporate Values */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-gray-50" role="region" aria-labelledby="values-title">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">企业文化</h2>
+            <h2 id="values-title" className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">企业文化</h2>
             <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
-              <div key={index} className="text-center">
+              <div key={index} className="text-center" tabIndex={0} aria-label={`${value.title}：${value.desc}`}>
                 <div className="flex justify-center mb-6">{value.icon}</div>
                 <h3 className="text-2xl font-semibold text-gray-800 mb-4">{value.title}</h3>
                 <p className="text-gray-600 leading-relaxed">{value.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Business Scope */}
+      <section className="py-16 bg-white" role="region" aria-labelledby="business-title">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 id="business-title" className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">业务范畴</h2>
+            <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
+            <p className="text-gray-600">覆盖养老社区、康养中心、老年大学与专业咨询四大板块</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {businessAreas.map((area, idx) => (
+              <div key={idx} className="bg-gray-50 rounded-lg p-6 shadow-sm" tabIndex={0} aria-label={`${area.title}：${area.desc}`}>
+                <div className="flex justify-center mb-4">{area.icon}</div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2 text-center">{area.title}</h3>
+                <p className="text-gray-600 text-center">{area.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Honors & Certifications */}
+      <section className="py-16 bg-gray-50" role="region" aria-labelledby="honors-title">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 id="honors-title" className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">荣誉资质</h2>
+            <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
+            <p className="text-gray-600">持续提升服务品质，获得多项权威认证与荣誉</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {honors.map((h, i) => (
+              <div key={i} className="bg-white rounded-lg shadow-lg overflow-hidden" aria-label={`${h.title}：${h.desc}`}>
+                <LazyImageWrapper
+                  src={h.image}
+                  alt={h.title}
+                  className="w-full h-48 object-cover"
+                  width={600}
+                  height={300}
+                />
+                <div className="p-6">
+                  <div className="flex items-center space-x-3 mb-2">
+                    <BadgeCheck className="w-6 h-6 text-green-600" aria-hidden="true" />
+                    <h3 className="text-xl font-semibold text-gray-800">{h.title}</h3>
+                  </div>
+                  <p className="text-gray-600">{h.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Team Showcase */}
+      <section className="py-16 bg-white" role="region" aria-labelledby="team-title">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 id="team-title" className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">团队风采</h2>
+            <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
+            <p className="text-gray-600">专业团队与温暖服务，共同守护长者幸福生活</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {teamMembers.map((m, i) => (
+              <div key={i} className="bg-gray-50 rounded-lg shadow-sm overflow-hidden" tabIndex={0} aria-label={`${m.name}，${m.position}，${m.experience}`}>
+                <LazyImageWrapper
+                  src={m.photo}
+                  alt={`${m.name} - ${m.position}`}
+                  className="w-full h-56 object-cover"
+                  width={400}
+                  height={300}
+                />
+                <div className="p-6">
+                  <div className="flex items-center space-x-3 mb-1">
+                    <User className="w-5 h-5 text-blue-600" aria-hidden="true" />
+                    <h3 className="text-lg font-semibold text-gray-800">{m.name}</h3>
+                  </div>
+                  <p className="text-gray-700">{m.position}</p>
+                  <p className="text-gray-600 text-sm mt-1">{m.experience}</p>
+                </div>
               </div>
             ))}
           </div>
